@@ -1,0 +1,55 @@
+// fastc-core-crypto-primitives — SHA-256, HMAC-SHA-256,
+// constant-time compare, and secure random for fastC.
+//
+// This is the public source of `mod crypto_primitives`. v1.0
+// ships the same surface in the fastC compiler's built-in
+// prelude, so until the `fastc add` flow lands (stage 1.7's
+// vendor-package consumption path) this file is documentation
+// + a stable home for the API.
+//
+// Surface:
+//
+//   use crypto_primitives::sha256;
+//     // (data: slice(u8)) -> arr(u8, 32)
+//     // FIPS 180-4 SHA-256.
+//
+//   use crypto_primitives::hmac_sha256;
+//     // (key: slice(u8), data: slice(u8)) -> arr(u8, 32)
+//     // RFC 2104 HMAC built on SHA-256.
+//
+//   use crypto_primitives::constant_time_compare;
+//     // (a: slice(u8), b: slice(u8)) -> bool
+//     // Data-independent byte equality.
+//
+//   use crypto_primitives::random_bytes;
+//     // (cap: ref(CapRand), n: usize) -> Vec[u8]
+//     // n bytes from the OS CSPRNG. Requires CapRand.
+//
+// Capability policy:
+//
+//   sha256, hmac_sha256, constant_time_compare are pure — no
+//   capability token required. random_bytes requires a
+//   `ref(CapRand)`, minted in `mod caps` and threaded to the
+//   scope that needs entropy. Calling it without CapRand is a
+//   compile-time error, not a runtime one.
+//
+// Security note:
+//
+//   The SHA-256 core follows FIPS 180-4 and HMAC follows RFC
+//   2104. This package has NOT been independently audited or
+//   certified. Anyone with FIPS 140-3 / NIST validation
+//   obligations should consult their auditor and almost
+//   certainly bind a vetted native library through fastC's
+//   FFI instead of relying on this code inside a regulated
+//   boundary. `constant_time_compare` avoids data-dependent
+//   branches and memory accesses on the supported targets, but
+//   timing-channel freedom is a whole-stack property.
+
+// The implementation currently lives in the fastC prelude
+// (crates/fastc/src/prelude.rs `mod crypto_primitives { ... }`).
+// The hand-rolled SHA-256 core (per FIPS 180-4) and the HMAC
+// wrapper (per RFC 2104) will be pulled inline here as a
+// packaging task in the post-cutover sprint, alongside the
+// `fastc add` vendor-consumption flow. The public API is final
+// — only the *where the bytes live* changes when this repo
+// becomes installable.
