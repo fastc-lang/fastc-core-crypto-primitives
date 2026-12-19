@@ -1,16 +1,15 @@
 # fastc-core-crypto-primitives
 
+> **Not implemented yet.** Planned for a 1.x release; track [fastc-lang/fastC#65](https://github.com/fastc-lang/fastC/issues/65). There is no `crypto_primitives` module in the fastC compiler or its prelude, and this repository contains no code (`src/lib.fc` is comments only, and so is the `v0.1.0` release). The API below is a design plan, not a shipped surface.
+>
+> *Correction (2026-12-19): earlier versions of this README said the implementation shipped in the fastC v1.0 prelude. It did not.*
+
 Cryptographic primitives for fastC — SHA-256, HMAC, constant-time
 compare, secure random.
 
-Part of the fastc-core launch set. **The implementation currently
-ships inside the fastC compiler's built-in prelude** — every fastC
-v1.0 program already gets `use crypto_primitives::*` for free. This
-repository is the public home for the module's API and will become
-installable via `fastc add github.com/Skelf-Research/fastc-core-crypto-primitives`
-once stage 1.7's vendor-consumption flow completes the loop.
+## Planned API
 
-## Surface
+Design intent only. None of these functions exist yet, and the signatures may change before they ship.
 
 ```fc
 use crypto_primitives::sha256;
@@ -32,7 +31,9 @@ use crypto_primitives::random_bytes;
 //   `n` bytes drawn from the OS CSPRNG. Requires `CapRand`.
 ```
 
-## Example
+## Planned usage
+
+Illustrative only: this does not compile today.
 
 ```fc
 use crypto_primitives::sha256;
@@ -53,7 +54,7 @@ fn main() -> i32 {
 }
 ```
 
-## Capability policy
+## Capability policy (planned)
 
 - `sha256`, `hmac_sha256`, `constant_time_compare` — pure. No
   capability token required; these touch only their arguments.
@@ -64,26 +65,22 @@ fn main() -> i32 {
 
 ## Security disclaimer
 
-These primitives are intended for general-purpose use inside fastC
-programs. The SHA-256 core is implemented per FIPS 180-4 and HMAC
-per RFC 2104, but **this package has not been independently audited
-or certified**. Users with FIPS 140-3, NIST validation, or any
+Nothing in this package exists yet. When implemented, the SHA-256 core
+is planned to follow FIPS 180-4 and HMAC RFC 2104, but it will **not
+be independently audited or certified** unless a release says so. Users with FIPS 140-3, NIST validation, or any
 other compliance obligation should consult their auditor before
-relying on it; the right move there is usually to wrap a vetted
+relying on it once it exists; the right move there is usually to wrap a vetted
 native library through fastC's FFI rather than ship this code into
 a regulated boundary.
 
-`constant_time_compare` is written to avoid data-dependent branches
+`constant_time_compare` is designed to avoid data-dependent branches
 and memory accesses on the supported targets, but timing-channel
 freedom is a property of the whole stack (compiler, CPU, OS).
 Treat it as a strong default, not a formal proof.
 
 ## Status
 
-`v0.1.0 — preview.` API is final; the package becomes a true
-installable via `fastc add` once the consumption flow ships. Until
-then, the same API is available in every fastC v1.0 program via
-the built-in prelude.
+**Not implemented.** The `v0.1.0` tag and release contain no code. Planned for a 1.x release; track [fastc-lang/fastC#65](https://github.com/fastc-lang/fastC/issues/65).
 
 ## License
 

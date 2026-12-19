@@ -1,11 +1,9 @@
 // fastc-core-crypto-primitives — SHA-256, HMAC-SHA-256,
 // constant-time compare, and secure random for fastC.
 //
-// This is the public source of `mod crypto_primitives`. v1.0
-// ships the same surface in the fastC compiler's built-in
-// prelude, so until the `fastc add` flow lands (stage 1.7's
-// vendor-package consumption path) this file is documentation
-// + a stable home for the API.
+// STATUS: NOT IMPLEMENTED. There is no `mod crypto_primitives` anywhere in fastC yet,
+// in this file or in the compiler prelude. The surface below is a design plan.
+// Planned for a 1.x release; track fastc-lang/fastC#65.
 //
 // Surface:
 //
@@ -45,11 +43,5 @@
 //   branches and memory accesses on the supported targets, but
 //   timing-channel freedom is a whole-stack property.
 
-// The implementation currently lives in the fastC prelude
-// (crates/fastc/src/prelude.rs `mod crypto_primitives { ... }`).
-// The hand-rolled SHA-256 core (per FIPS 180-4) and the HMAC
-// wrapper (per RFC 2104) will be pulled inline here as a
-// packaging task in the post-cutover sprint, alongside the
-// `fastc add` vendor-consumption flow. The public API is final
-// — only the *where the bytes live* changes when this repo
-// becomes installable.
+// Nothing is implemented yet: not here, and not in the compiler prelude.
+// The surface above is the plan and may change before it ships.
