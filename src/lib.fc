@@ -1,9 +1,10 @@
 // fastc-core-crypto-primitives — SHA-256, HMAC-SHA-256,
 // constant-time compare, and secure random for fastC.
 //
-// STATUS: NOT IMPLEMENTED. There is no `mod crypto_primitives` anywhere in fastC yet,
-// in this file or in the compiler prelude. The surface below is a design plan.
-// Planned for a 1.x release; track fastc-lang/fastC#65.
+// STATUS: NO CODE IN THIS FILE. The implementation lives in the fastC
+// compiler prelude as `mod crypto` since 1.2 (unreleased; fastC#138), with
+// different signatures from the plan below (`ref(Vec[u8])` in, `Vec[u8]`
+// out). See README.md. Track fastc-lang/fastC#65.
 //
 // Surface:
 //

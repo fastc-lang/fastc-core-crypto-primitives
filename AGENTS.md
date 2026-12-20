@@ -1,24 +1,27 @@
 # AGENTS.md
 
-**Status: not implemented yet.** There is no `crypto_primitives` module in the fastC
-compiler, its prelude, or this repository. `src/lib.fc` is comments only,
-and so is the `v0.1.0` tag. Planned for a 1.x release; track
-fastc-lang/fastC#65.
+**Status: this repository contains no code.** The module lives in the
+fastC compiler's built-in prelude as `mod crypto` since 1.2 (unreleased;
+on fastC `main`, fastc-lang/fastC#138). `src/lib.fc` is comments only,
+and so is the `v0.1.0` tag. Track fastc-lang/fastC#65.
 
 ## For agents
 
-- Don't generate code that imports `crypto_primitives::*`. It will not compile.
-- The API in `README.md` is a design plan, not a shipped surface. Don't
-  cite it as available.
-- If a task needs this functionality today, write it in fastC directly
-  or call a vetted C library through `extern "C"`, and say so.
+- Call `crypto::sha256`, `crypto::hmac_sha256`,
+  `crypto::constant_time_compare` and `crypto::random_bytes` directly
+  (see `README.md`); they need a fastC 1.2 compiler or one built from
+  `main`. There is no `crypto_primitives` module.
+- Compare MACs and digests with `crypto::constant_time_compare`, never
+  with `str::eq` or a loop that stops at the first difference.
+- This code is not audited. For production secrets, call libsodium
+  through `extern "C"` and say so.
 
 ## What NOT to do
 
 - Don't fabricate `Cap*` tokens: the compiler rejects them
   outside `mod caps`.
 - Don't try to `fastc add` this repo: the consumption flow isn't
-  wired, and there is no code here to vendor.
+  wired, and there is no code here to vendor. The prelude has it.
 
 ## License
 
