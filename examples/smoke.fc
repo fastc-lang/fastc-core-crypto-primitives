@@ -1,0 +1,33 @@
+// fastc-core-crypto-primitives smoke test. Prints SHA-256("abc") in hex and exits 0.
+
+mod fastc_core_crypto_primitives;
+
+use fastc_core_crypto_primitives::Sha256;
+use fastc_core_crypto_primitives::sha256;
+use fastc_core_crypto_primitives::sha256_new;
+use fastc_core_crypto_primitives::sha256_update;
+use fastc_core_crypto_primitives::sha256_finish;
+use fastc_core_crypto_primitives::hmac_sha256;
+use fastc_core_crypto_primitives::constant_time_compare;
+use fastc_core_crypto_primitives::random_bytes;
+
+fn main() -> i32 {
+    let bundle: Caps = caps::init();
+    let msg: Str = str::from_cstr(cstr("abc"));
+    let d: Vec[u8] = sha256(addr(msg.data));
+    let h: Str = hex::encode(addr(d));
+    str::write_line(addr(h));
+    let ctx: Sha256 = sha256_new();
+    let a: Str = str::from_cstr(cstr("a"));
+    let bc: Str = str::from_cstr(cstr("bc"));
+    sha256_update(addrm(ctx), addr(a.data));
+    sha256_update(addrm(ctx), addr(bc.data));
+    let d2: Vec[u8] = sha256_finish(addrm(ctx));
+    let key: Vec[u8] = random_bytes(addr(bundle.rand), cast(usize, 32));
+    let tag: Vec[u8] = hmac_sha256(addr(key), addr(msg.data));
+    let again: Vec[u8] = hmac_sha256(addr(key), addr(msg.data));
+    if (constant_time_compare(addr(d), addr(d2)) && (constant_time_compare(addr(tag), addr(again)) && (vec::len(addr(key)) == cast(usize, 32)))) {
+        return 0;
+    }
+    return 1;
+}

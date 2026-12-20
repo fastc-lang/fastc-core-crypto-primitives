@@ -1,4 +1,6 @@
 [package]
 name = "fastc-core-crypto-primitives"
-version = "0.1.0"
+version = "0.2.0"
 type = "library"
+# Tested against the latest release in CI; 1.3 is the oldest tested.
+fastc = ">=1.3"

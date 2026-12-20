@@ -1,48 +1,31 @@
-// fastc-core-crypto-primitives — SHA-256, HMAC-SHA-256,
-// constant-time compare, and secure random for fastC.
+// fastc-core-crypto-primitives: SHA-256, HMAC-SHA-256, constant-time compare, secure random bytes.
 //
-// STATUS: NO CODE IN THIS FILE. The implementation lives in the fastC
-// compiler prelude as `mod crypto` since 1.2 (unreleased; fastC#138), with
-// different signatures from the plan below (`ref(Vec[u8])` in, `Vec[u8]`
-// out). See README.md. Track fastc-lang/fastC#65.
+// STATUS: a facade over the compiler prelude. The implementation is
+// `mod crypto` in the fastC compiler's built-in prelude, which every fastC
+// program can already use as `use crypto::...;` with no dependency.
+// This package exposes that surface under its own module name so it
+// can be added with `fastc add`, pinned by commit and sha256, and
+// checked in CI against each fastC release. Moving the implementation
+// into this repository is tracked in fastc-lang/fastC#65.
 //
-// Surface:
+// Functions that take a capability token are wrappers, not re-exports,
+// so the token appears in this file and `fastc add` reports it.
 //
-//   use crypto_primitives::sha256;
-//     // (data: slice(u8)) -> arr(u8, 32)
-//     // FIPS 180-4 SHA-256.
+//   fastc add https://github.com/fastc-lang/fastc-core-crypto-primitives --name fastc_core_crypto_primitives
 //
-//   use crypto_primitives::hmac_sha256;
-//     // (key: slice(u8), data: slice(u8)) -> arr(u8, 32)
-//     // RFC 2104 HMAC built on SHA-256.
-//
-//   use crypto_primitives::constant_time_compare;
-//     // (a: slice(u8), b: slice(u8)) -> bool
-//     // Data-independent byte equality.
-//
-//   use crypto_primitives::random_bytes;
-//     // (cap: ref(CapRand), n: usize) -> Vec[u8]
-//     // n bytes from the OS CSPRNG. Requires CapRand.
-//
-// Capability policy:
-//
-//   sha256, hmac_sha256, constant_time_compare are pure — no
-//   capability token required. random_bytes requires a
-//   `ref(CapRand)`, minted in `mod caps` and threaded to the
-//   scope that needs entropy. Calling it without CapRand is a
-//   compile-time error, not a runtime one.
-//
-// Security note:
-//
-//   The SHA-256 core follows FIPS 180-4 and HMAC follows RFC
-//   2104. This package has NOT been independently audited or
-//   certified. Anyone with FIPS 140-3 / NIST validation
-//   obligations should consult their auditor and almost
-//   certainly bind a vetted native library through fastC's
-//   FFI instead of relying on this code inside a regulated
-//   boundary. `constant_time_compare` avoids data-dependent
-//   branches and memory accesses on the supported targets, but
-//   timing-channel freedom is a whole-stack property.
+//   mod fastc_core_crypto_primitives;
+//   use fastc_core_crypto_primitives::<name>;
 
-// Nothing is implemented yet: not here, and not in the compiler prelude.
-// The surface above is the plan and may change before it ships.
+pub use crypto::Sha256;
+pub use crypto::sha256_new;
+pub use crypto::sha256_update;
+pub use crypto::sha256_finish;
+pub use crypto::sha256;
+pub use crypto::hmac_sha256;
+pub use crypto::constant_time_compare;
+
+/// `n` bytes from the operating system's secure random source. Traps if
+/// the platform has none.
+pub fn random_bytes(c: ref(CapRand), n: usize) -> Vec[u8] {
+    return crypto::random_bytes(c, n);
+}

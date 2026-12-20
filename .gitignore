@@ -1,5 +1,5 @@
-/build/
-/.fastc/
+build/
+.fastc/
 *.o
 *.a
 *.so
